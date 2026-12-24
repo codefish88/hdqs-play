@@ -20,7 +20,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--sea)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#app{position:fixed;inset:0;overflow:hidden;font-size:clamp(13px,1.05vw + 8.5px,17px);line-height:1.45;user-select:none;-webkit-user-select:none}
+
+#app{position:fixed;inset:0;overflow:hidden;overflow:clip;font-size:clamp(13px,1.05vw + 8.5px,17px);line-height:1.45;user-select:none;-webkit-user-select:none}
 #scene,#ui,#fx,#modals,#toasts{position:absolute;inset:var(--saveInset,0px) 0 0}
 #saveWarning{position:absolute;inset:0 0 auto;z-index:70;display:flex;justify-content:center;align-items:center;gap:.55em;padding:.35em .75em;background:#fff1d6;border-bottom:2px solid #af5521;color:#753612;font-size:clamp(13px,1.1vw,16px);font-weight:700}
 #saveWarning[hidden],.confirm-export[hidden]{display:none} #saveWarning .btn{flex:none;min-height:36px}
@@ -1208,9 +1209,9 @@ svg.char{overflow:visible}
 .radioMix{display:grid;grid-template-columns:3em repeat(4,1fr);gap:.45em;align-items:center;margin:.5em 0}
 .radioMix .tab,.radioSongs button{min-height:2.6em;padding:.25em .35em}
 .radioSongs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.1em,100%),1fr));gap:.5em;margin:.55em 0}
-.radioSongs button{font-size:.94em;white-space:normal}
+.radioSongs button{font-size:.94em;white-space:normal;flex-direction:column;gap:.08em;line-height:1.22}
 .radioSongs button[aria-pressed=true]{background:#ffe59d}
-.radioSongs small{font-family:var(--font-b);font-size:.82em;opacity:.76}
+.radioSongs small{font-family:var(--font-b);font-size:.82em;opacity:.76;white-space:nowrap}
 
 .fishs.sp-lake{background:linear-gradient(#a8dcb8,#e0f4d8 44%)}
 .fishs.sp-lake .fsea{background:linear-gradient(#5aa888,#2f7a6a 60%,#1f5a4a)}
@@ -1605,6 +1606,6 @@ svg.char{overflow:visible}
   <div id="toasts" aria-live="polite"></div>
   <div id="saveWarning" hidden role="alert"></div>
 </div>
-<script src="./game.js?v=2af803254ab1"></script>
+<script src="./game.js?v=e3730fb5d67f"></script>
 </body>
 </html>
