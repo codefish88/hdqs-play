@@ -1539,6 +1539,37 @@ svg.char{overflow:visible}
  .roomPerson,.roomEmpty{min-height:3em}
 }
 
+.title .slots{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center}
+.title .slot{width:min(11.5em,45%);min-width:0;justify-content:center}
+.title .slot[hidden]{display:none}
+.vaultCard.family{background:#fff6d9}
+.vaultCard small{display:flex;align-items:center;gap:.48em;font-size:.83em;color:#704a32;opacity:1}
+.vaultCard i{position:relative;display:inline-block;width:.8em;height:.67em;background:#91613d;border-radius:.15em;margin-top:.2em}
+.vaultCard i:before{content:"";position:absolute;bottom:55%;left:15%;width:70%;height:105%;box-sizing:border-box;border:2px solid #91613d;border-radius:.45em .45em 0 0}
+.vaultStatus{align-self:center;padding:.5em;background:#fff8df;border-radius:12px}
+.vaultPanel .body{padding:1em 1.2em}
+.vaultPanel .note{font-size:.94em;line-height:1.55;margin:.45em 0}
+.vaultPanel label{display:block;font-weight:bold;margin:.45em 0 .25em}
+.vaultPanel input{font:18px/1.4 system-ui;min-width:0;width:100%;border:2px solid var(--ink);border-radius:12px;padding:.45em .7em;user-select:text;-webkit-user-select:text;background:white;color:var(--ink)}
+.vaultPanel input:focus{outline:3px solid #7bcadf;outline-offset:1px}
+.vaultPanel #vaultError:not(:empty){margin-top:.65em;color:#972e1b}
+.vaultPanel footer .btn{min-height:44px}
+@media(max-width:560px){
+  .title .slots{gap:.75em .6em}
+  .title .slot{width:46%;padding:.4em .25em .5em;min-height:7em}
+  .title .slot .char{width:4.6em}
+  .title .slot .nm{font-size:1.12em}
+  .title .savebar{margin-top:.35em}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .title{padding-top:2vh}
+  .title .slots{gap:.65em}
+  .title .slot{width:21%;min-height:6em;font-size:14px}
+  .title .slot .char{width:3.5em}
+  .title .savebar,.title .tfoot{margin-top:.25em}
+  .vaultPanel .body{padding:.45em 1em}
+}
+
 </style>
 </head>
 <body>
@@ -1550,6 +1581,6 @@ svg.char{overflow:visible}
   <div id="toasts" aria-live="polite"></div>
   <div id="saveWarning" hidden role="alert"></div>
 </div>
-<script src="./game.js?v=333c8bedb9ae"></script>
+<script src="./game.js?v=956a537e97f5"></script>
 </body>
 </html>
