@@ -1531,6 +1531,7 @@ svg.char{overflow:visible}
 .rtHp i{position:absolute;inset:0 0 0 0;transform-origin:left;background:linear-gradient(#fe9f80,#ff685c 44%,#e84643 52%,#e25b4d);transition:transform .14s}
 .rtHp span{position:relative;font:700 .72em var(--font-b);color:#fff;text-shadow:0 1px 2px #611}
 .rtGoal,.rtStats{display:flex;gap:.38em;align-items:center;border-radius:2em;padding:.35em .7em;font-size:.92em}.rtStats{font-size:.82em;border:0;box-shadow:0 1px 3px #2943374d;background:#183e47c9}
+.rtGoal.rtFighting{padding-bottom:.6em;background:linear-gradient(to right,#ff9766 var(--boss),#712f43 var(--boss)) left bottom / 100% .4em no-repeat,var(--glass)}
 .rtStats svg,.rtGoal svg{width:1.22em;height:1.22em}.rtGoal em{color:#ffe487;font-style:normal}
 .rtTop{position:absolute;right:var(--gap);top:var(--gap);display:flex;gap:.46em;align-items:start}
 .rtTop button{display:flex;gap:.24em;align-items:center;padding:.45em .65em;border-radius:1.5em}.rtTop button svg{height:1.35em;width:1.35em}
@@ -1538,6 +1539,9 @@ svg.char{overflow:visible}
 .rtHint{position:absolute;bottom:var(--gap);left:50%;transform:translateX(-50%);padding:.4em 1em;border-radius:2em;white-space:nowrap;font:600 .8em var(--font-b)}
 .rtNotice{position:absolute;left:50%;top:12%;transform:translate(-50%,-50%);text-align:center;font-size:1.1em;line-height:1.6;padding:.3em 1.1em;border-radius:20px;color:#ffed9d;background:#142a42e8;white-space:nowrap;transition:opacity .3s}
 .rtNotice:empty{opacity:0}
+.rtGain{padding:.32em .75em;color:#fff29d;background:#16453ded;border:1px solid #fff5b9;border-radius:1.25em;font-size:clamp(12px,.9em,17px);box-shadow:0 2px 4px #1739423d}
+.rtGain:empty,.rtInfo:has(.rtGain:not(:empty)) .rtStats{display:none}
+@media(max-width:560px){.rtGain{max-width:56vw}.rtNotice{max-width:94vw;white-space:normal}}
 .rtPad{display:grid;place-items:center;position:absolute;left:calc(var(--gap) + .5em);bottom:calc(var(--gap) + .6em);width:7.5em;height:7.5em;border-radius:50%;border:3px solid #fff4c7ba;background:radial-gradient(#24404d66,#1e4c6377);box-shadow:0 0 0 3px #1d414d50,inset 0 0 16px #2339574d}
 .rtPad i{width:46%;height:46%;border-radius:50%;border:3px solid #fffada;background:linear-gradient(#ffedac,#e9a63d);box-shadow:0 3px #834f27,inset 0 -4px #d98435}
 .rtPad svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1665,6 +1669,6 @@ svg.char{overflow:visible}
   <div id="toasts" aria-live="polite"></div>
   <div id="saveWarning" hidden role="alert"></div>
 </div>
-<script src="./game.js?v=6b01d90d8305"></script>
+<script src="./game.js?v=c19a7316e172"></script>
 </body>
 </html>
