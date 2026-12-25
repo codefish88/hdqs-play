@@ -414,6 +414,12 @@ h3.d{font-size:1.15em;margin:.8em 0 .35em}
 .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(24,18,48,.38),rgba(10,8,30,.66));opacity:0;transition:opacity .28s;pointer-events:none;z-index:1}
 .veil.on{opacity:1}
 .arena .fxn{z-index:2}
+.waterSummon canvas{position:absolute;left:0;top:0;width:100%;height:auto}
+.waterSummon .waterFairy{position:absolute;left:0;top:0;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px #004297) drop-shadow(0 0 7px #66f8ff);will-change:transform,opacity}
+@media (prefers-reduced-motion:no-preference){
+  .waterFairy .wfFin{transform-origin:76px 106px;animation:waterWing .34s ease-in-out infinite alternate}
+  @keyframes waterWing{from{transform:rotate(-7deg) scaleX(.85)}to{transform:rotate(6deg)}}
+}
 .flash{position:absolute;inset:0;pointer-events:none;animation:flash .3s ease-out forwards;mix-blend-mode:screen}
 @keyframes flash{0%{opacity:var(--a,.75)}100%{opacity:0}}
 .shake2{animation:shake2 .62s}
@@ -3057,7 +3063,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=67884a339510'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=a016c7090488'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
