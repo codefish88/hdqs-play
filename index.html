@@ -2679,7 +2679,7 @@ svg.char{overflow:visible}
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=f3b889da7bbf'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=aa5b63e3c453'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
