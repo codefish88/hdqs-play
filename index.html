@@ -445,6 +445,12 @@ h3.d{font-size:1.15em;margin:.8em 0 .35em}
 .cutin.r .face{left:auto;right:5%} .cutin.r .snm{left:auto;right:calc(5% + clamp(104px,27vh,212px));text-align:right}
 @keyframes cutin{0%{clip-path:inset(-90px 100% -90px 0)}16%{clip-path:inset(-90px 0 -90px 0)}80%{clip-path:inset(-90px 0 -90px 0);opacity:1}100%{clip-path:inset(-90px 0 -90px 100%);opacity:0}}
 .cutin.r{animation-name:cutinr}
+.cutin.ult.bearIntro .face{height:min(117%,34vw);bottom:50%;translate:0 50%}
+.cutin.ult.bearIntro.l .snm{left:min(42%,calc(7% + clamp(122px,31.6vh,246px)))}
+.cutin.ult.bearIntro.r .snm{right:min(42%,calc(7% + clamp(122px,31.6vh,246px)))}
+.cutin.ult.bearIntro .snm{max-width:54%;overflow:hidden;padding:6px}
+.cutin.ult.bearIntro .snm b{font-size:min(11vw,11vmin,104px)}
+.cutin.ult.bearIntro .snm small{display:block;overflow:hidden;text-overflow:ellipsis;padding:.2em .15em}
 @keyframes cutinr{0%{clip-path:inset(-90px 0 -90px 100%)}16%{clip-path:inset(-90px 0 -90px 0)}80%{clip-path:inset(-90px 0 -90px 0);opacity:1}100%{clip-path:inset(-90px 100% -90px 0);opacity:0}}
 
 .bfly{position:absolute;width:clamp(18px,3vmin,30px);animation:bfly ease-in-out infinite alternate;pointer-events:none}
@@ -3063,7 +3069,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=a016c7090488'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=e2040320a230'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
