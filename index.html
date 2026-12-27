@@ -1820,10 +1820,199 @@ svg.char{overflow:visible}
 .fcatch .fcard{width:11em;margin:0 auto;padding:.5em;border-radius:16px;background:radial-gradient(circle,#fff,color-mix(in srgb,var(--rc) 35%,#fff));border:2.5px solid var(--rc)}.fcatch .fsh{width:100%;height:auto}.fcatch h3{color:var(--rc);font-size:1.4em}
 .fbook{display:grid;grid-template-columns:repeat(auto-fill,minmax(8em,1fr));gap:.5em;margin-top:.5em}
 .fbc{display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid var(--rc);border-radius:14px;padding:.3em}.fbc .fbi{width:6em}.fbc .fsh{width:100%;height:auto}.fbc b{font-family:var(--font-d);font-weight:400}.fbc small{font-size:.72em;opacity:.8}
+
+.reefDoor{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.2em auto .8em;border:2.5px solid #1f4656;border-radius:17px;background:linear-gradient(145deg,#baffea,#88e5f8);padding:.16em .9em;box-shadow:0 3px 0 #326374;color:#123d5e;text-align:left}
+.reefDoor svg{width:4em}
+.reefDoor span{display:grid}.reefDoor b{font:1.15em var(--font-d)}
+.panel.reef{width:min(100%,610px)}
+.reef>header{padding:.35em .72em .54em}
+.reef>header .x{min-height:38px;min-width:38px}
+.reef>header h2{font-size:1.25em}
+.reef>.body{padding:.55em .68em .3em;display:grid;gap:.65em}
+.reef>footer{gap:.48em;align-items:center;padding:.4em .45em .8em}
+.reef>footer .btn{min-height:44px;padding:.42em .9em;font-size:1.01em}
+.reef button{touch-action:manipulation}
+.reef button:focus-visible{outline-color:#134c67;box-shadow:0 0 0 6px #fff}
+.reefSea{isolation:isolate;position:relative;border-radius:20px;border:3px solid #294968;overflow:hidden;background:radial-gradient(ellipse at 33% -15%,#fffede9c,transparent 62%),linear-gradient(#52e1d8,#319ed4 49%,#205491 85%);height:clamp(166px,min(41svh,65vw),346px)}
+.reefBg{position:absolute;inset:0;width:100%;height:100%}
+.reefDecor{position:absolute;left:40%;bottom:1%;width:20%;height:20%}
+.reefDecor svg,.rfBody svg,.rfGlass svg{width:100%;height:100%;display:block}
+.reefSwim{position:absolute;width:40%;height:38%;translate:-50% -50%;border-radius:48%}
+.reefSwim.rfHelp{outline:3px dashed #fffdd7;outline-offset:-3px;background:#fff6ba55;box-shadow:none}
+.reefSwim .rfBody{position:absolute;left:10%;width:80%;height:100%;top:0;pointer-events:none;animation:reefDrift var(--period) var(--start) ease-in-out infinite}
+.reefSwim .rfBody svg{overflow:visible;animation:reefTurn var(--period) var(--start) linear infinite}
+.reefSwim.rfJelly .rfBody{animation-name:reefJelly}
+.reefSwim.rfJelly .rfBody svg,.reefSwim.rfCrab .rfBody svg{animation:none}
+.reefSwim.rfCrab .rfBody{animation-name:reefCrawl;height:80%;top:9%}
+.reefSwim i{display:none;position:absolute;top:0;right:9%;font:1.4em/1 var(--font-d);color:#ff5678;text-shadow:0 1px 0 #fff,0 -1px 0 #fff}
+.reefSwim.rfPicked i{display:block;animation:reefHeart .5s ease-out}
+.reefSwim.rfPicked .rfBody,.reefSwim.rfPicked .rfBody svg,.reefSwim:focus-visible *,.reefSwim.rfHelp *,.reef.rfSleep *{animation-play-state:paused!important}
+.reefBubbles{animation:reefBubbles 8s linear infinite}
+@keyframes reefBubbles{0%{transform:translateY(35px);opacity:.08}16%,78%{opacity:.8}100%{transform:translateY(-220px);opacity:0}}
+@keyframes reefTurn{0%,46%,100%{transform:scaleX(1)}49.99%{transform:scaleX(.78)}50%,96%{transform:scaleX(-1)}99.99%{transform:scaleX(-.78)}}
+@keyframes reefDrift{0%,100%{transform:translate(12%,1%)}25%{transform:translate(0,-8%) rotate(6deg)}50%{transform:translate(-12%,3%)}75%{transform:translate(0,9%) rotate(-6deg)}}
+@keyframes reefCrawl{0%,100%{transform:translateX(13%)}50%{transform:translateX(-13%)}}
+@keyframes reefJelly{0%,100%{transform:translate(-7%,-14%)}50%{transform:translate(9%,7%)}}
+@keyframes reefHeart{0%{transform:scale(.5)}60%{transform:scale(1.4)}}
+.rfSide{min-width:0;display:grid;gap:.25em;align-content:center}
+.rfNote{display:flex;gap:.6em;align-items:center;min-height:5.6em}
+.rfNote>div{flex:1;min-width:0}
+.rfNote b{font:1.08em var(--font-d);color:#1a5b66}
+.rfNote p{margin-top:.12em}
+.rfGlass{flex:0 0 auto;display:grid;width:4.55em;aspect-ratio:1;overflow:hidden;border:2.5px solid #315874;background:#bdeff4;border-radius:50%}
+.rfZoom svg{transform:scale(2.12)}
+.rfNote .ttsb{position:static;min-width:40px;min-height:40px;flex:none}
+.rfPearls{display:flex;align-items:center;justify-content:center;gap:.5em}
+.rfPearls i{display:block;width:1.1em;height:1.1em;border-radius:50%;border:2px solid #796145;background:#f1e3cb}
+.rfPearls .lit{animation:reefGlow .45s ease-out;background:radial-gradient(circle at 34% 30%,white 10%,#fff7a8 30%,#ffc356 69%,#ff8e41);box-shadow:0 0 0 2px #ffea91}
+@keyframes reefGlow{50%{transform:scale(1.25);box-shadow:0 0 12px #ffb531}}
+.rfChoices,.rfStock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42em}
+.rfStock{grid-template-columns:repeat(auto-fit,minmax(min(6.6em,100%),1fr))}
+.rfChoices button,.rfStock button{min-width:0;position:relative;border-radius:14px;border:2px solid #c4a479;background:#fffdf5;padding:.23em .25em .38em;font:1em var(--font-d)}
+.rfChoices button[aria-pressed=true],.rfStock button[aria-pressed=true]{background:#dbf9e4;border-color:#248263}
+.rfChoices button[aria-pressed=true]::after,.rfStock button[aria-pressed=true]::after{content:'✓';position:absolute;right:-.16em;top:-.13em;width:1.45em;border-radius:50%;background:#146c55;color:white;font:bold 1em/1.45 var(--font-b)}
+.rfChoices svg,.rfStock svg{display:block;margin:auto;width:100%;height:3.6em}
+.rfStock svg{height:4.4em}
+.rfLimit{position:sticky;top:0;background:#ffedbb;z-index:2;border-radius:9px;padding:.35em .55em;text-align:center;font-weight:700;font-size:.92em}
+@media (max-width:395px){
+  .reef>.body{padding-inline:.45em}
+  .reef>footer{gap:.38em}
+  .reef>footer .btn{padding-inline:.68em}
+  .rfNote{gap:.45em}
+  .rfGlass{width:3.6em}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .panel.reef{width:min(100%,775px)}
+  .reef:not(.rfEdit)>.body{grid-template-columns:1.54fr 1fr;padding:.25em .56em}
+  .reefSea{height:clamp(128px,calc(100svh - 166px),273px)}
+  .reef>header,.reef>footer{padding-block:.27em .44em}
+  .reef>header h2{font-size:1.14em}
+  .rfSide{gap:.32em;align-self:center}
+  .rfNote{position:relative;text-align:center;display:block;font-size:.96em}
+  .rfNote .ttsb{position:absolute;right:0;top:0;min-height:36px;min-width:36px}
+  .rfGlass{width:3.45em;margin:0 auto .28em}
+  .rfNote p{line-height:1.25}
+  .rfChoices,.rfStock{grid-template-columns:repeat(auto-fit,minmax(6em,1fr))}
+}
+@media (max-height:469px) and (orientation:portrait){.reefSea{height:35svh}}
+@media (min-height:501px) and (max-height:560px){.reefSea{height:clamp(166px,35svh,232px)}}
 .fbc.unk .fsh{filter:brightness(0) opacity(.25)}
 .fishPaused .fbob,.fishPaused .fshadow,.fishPaused .fbang{animation-play-state:paused!important}
 .frod{position:absolute;left:66%;bottom:84%;width:30%;height:auto;overflow:visible;transform-origin:0 100%;transition:transform .3s}
 .fishs.bite .frod,.fishs.reel .frod{transform:rotate(-8deg)}
+
+.panel.buildPanel .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(4em,1fr));gap:.45em}
+.panel.buildPanel .tabs .tab{min-height:44px;padding-inline:.2em}
+.panel.buildPanel .btn,.panel.vistaGame .btn,.panel:is(.buildPanel,.vistaGame) .x{min-width:44px;min-height:44px}
+.vistaShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em;margin-top:.65em}
+.vistaCard{display:flex;flex-direction:column;gap:.52em;padding:.28em .28em .55em;border-radius:18px;background:#fffdf7;border:2px solid #b6966a}
+.vistaCard.chosen{background:#eafac9;border-color:#49823b;box-shadow:0 2px 0 #49823b}
+.vistaCard .btn{align-self:center}
+.vistaPick{display:grid;justify-items:center;gap:.18em;width:100%;border-radius:15px}
+.vistaPick b{font-size:1.08em}
+.vistaPick>span:last-child{border-radius:22px;background:#ffedbd;color:#784520;font-size:max(.83em,14px);padding:.12em .62em}
+.chosen .vistaPick>span:last-child{background:#377139;color:white}
+.vistaPic{display:grid;place-items:center;position:relative;width:100%;overflow:hidden;border-radius:13px;aspect-ratio:1.7}
+.vistaPic canvas{position:absolute;inset:0;width:100%;height:100%}
+.vistaPic svg,.vistaGuest svg{position:relative;width:44%;max-height:86%;filter:drop-shadow(0 3px 1px #10235039);animation:vistaFloat 5s ease-in-out infinite}
+.vistaWing{transform-origin:0 0;animation:vistaFlap 2.4s ease-in-out infinite}
+#app[data-screen=home] #clouds:is([data-vista=bay],[data-vista=valley]) .drift{opacity:.54!important}
+#app[data-screen=home] #clouds[data-vista=valley] .petal{background:#ff8ea4!important}
+.vistaGuest{position:absolute;left:51%;top:26%;transform:translate(-50%,-50%);width:clamp(84px,19vmin,192px);min-height:48px;pointer-events:auto}
+.vistaGuest svg{display:block;width:100%;height:auto}
+.vistaGuest:active svg{scale:.86}
+#app[data-dn=night] .vistaGuest svg{filter:drop-shadow(0 0 8px #fff6bc88) brightness(.9)}
+.vistaWin svg{animation:vistaArrive .55s ease-out both}
+.vistaWin::before,.vistaWin::after{content:'';position:absolute;left:15%;top:24%;width:8%;aspect-ratio:1;background:#ffe35f;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twk 2s ease-in-out infinite}
+.vistaWin::after{left:78%;top:60%;animation-delay:-1s}
+@keyframes vistaArrive{0%{transform:translateY(65%) scale(.52)}60%{transform:translateY(-12%) scale(1.08)}}
+@keyframes vistaFloat{50%{transform:translateY(-6%) rotate(-5deg)}}
+@keyframes vistaFlap{50%{transform:scaleX(.78)}}
+.panel.vistaGame{width:min(100%,510px)}
+.vistaGame .vistaPic{height:clamp(92px,27vh,215px);aspect-ratio:auto}
+.vistaGame .vistaPic svg{height:76%;width:72%}
+.vistaGame .note{margin:.65em 0 .4em;text-align:center}
+.vistaSeq,.vistaTargets{display:flex;justify-content:center;align-items:center;gap:.34em;margin:.72em 0}
+.vistaSeq>span{position:relative;display:grid;place-items:center;flex:none;width:min(16%,3em);aspect-ratio:1;background:#ece5d1;border-radius:12px;border:2px solid transparent}
+.vistaSeq .ic{width:81%;height:81%}
+.vistaSeq .now{background:#fff7b1;border-color:#b76515;box-shadow:0 0 0 2px #ffda77}
+.vistaSeq .past{background:#c2e9ae}
+.vistaSeq small{position:absolute;bottom:-4px;right:-4px;border-radius:50%;background:#286342;color:#fff;font-size:14px;width:20px;height:20px;text-align:center}
+.vistaTargets button{display:grid;place-items:center;width:min(24%,4.7em);min-width:44px;min-height:44px;aspect-ratio:1;border-radius:50%;transition:scale .15s}
+.vistaTargets button:active{scale:.93}
+.vistaTargets.bay button{background:radial-gradient(circle at 33% 13%,white 0 6%,#d7fffe 7%,#e6fff9 36%,#a1e6f7 76%,#547fcc 88%);border:2px solid #3474a1;box-shadow:inset 0 -4px #ffffff6e,0 3px #9dbfca}
+.vistaTargets.bay .ic{width:65%;height:65%}
+.vistaTargets.valley{gap:.05em;background:linear-gradient(transparent 81%,#d5ecaa 81%,#afd576);border-radius:14px}
+.vistaTargets.valley button{border-radius:12px}
+.vistaTargets.valley svg{width:100%;height:auto}
+.vistaTargets button.hint{background:#fff19e;box-shadow:inset 0 0 0 3px #d98510}
+.vistaNote,.vistaDone{text-align:center;color:#44683c;font-weight:bold;font-size:max(.94em,14px)}
+.vistaDone{margin-top:.6em;font-weight:400;font-size:1.1em}
+@media(max-width:560px){
+ .panel.buildPanel>.body,.panel.vistaGame>.body{padding:.55em}
+ .vistaShelf{grid-template-columns:1fr;gap:.5em;margin-top:.48em}
+ .vistaCard{display:flex;flex-direction:row;align-items:center;gap:.23em;padding:.32em}
+ .vistaPick{grid-template-columns:minmax(0,1fr) auto;gap:.12em .45em;margin-right:auto;width:auto;flex:1}
+ .vistaPick b{font-size:1em}
+ .vistaPick>span:last-child{padding:.05em .28em}
+ .vistaCard .btn{padding-inline:.48em}
+ .vistaPic{grid-row:1/3;grid-column:1;height:min(20vw,11vh);min-height:50px;aspect-ratio:auto}
+ .panel.vistaGame>footer{gap:.48em;padding-inline:.4em}
+ .panel.vistaGame>footer .btn{padding-inline:.54em}
+ .vistaGuest{top:32%;left:39%;width:clamp(68px,26vw,113px)}
+}
+@media(max-height:680px){
+ .panel:is(.buildPanel,.vistaGame)>header{padding:.24em .6em .42em}
+ .panel:is(.buildPanel,.vistaGame)>footer{padding:.28em .65em .55em}
+ .panel:is(.buildPanel,.vistaGame)>.body{padding:.27em .6em .6em}
+ .panel.buildPanel .tabs{margin-bottom:.35em}
+ .vistaShelf{gap:.36em}
+ .vistaNote,.vistaGame .note{line-height:1.25}
+ .vistaGame .note,.vistaSeq,.vistaTargets{margin:.34em 0}
+}
+@media(min-width:490px) and (max-height:500px){.vistaGuest{top:35%;left:51%;width:clamp(68px,24vh,98px)}}
+@media(min-width:475px) and (max-height:680px){
+ .panel.vistaGame{width:min(100%,740px)}
+ .panel.vistaGame>.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,63%);align-items:center;gap:.65em}
+ .vistaGame .vistaPic{height:clamp(94px,41vh,172px)}
+ .vistaGame .vistaPic svg{width:83%}
+
+ .panel.vistaGame .note{margin:0;padding:.16em .24em;font-size:max(.86em,14px);text-wrap:balance}
+ .panel.vistaGame .vistaTargets{margin-block:.25em}
+ .panel.vistaGame .vistaSeq{margin-block:.22em}
+ .panel.vistaGame .vistaSeq>span{width:min(11vh,2.7em)}
+ .panel.vistaGame .vistaTargets button{width:min(16vh,4em)}
+ .panel.buildPanel:has(.vistaShelf){width:min(100%,810px)}
+ .panel.buildPanel:has(.vistaShelf)>footer{display:none}
+ .panel.buildPanel:has(.vistaShelf)>.body{padding-block:0 .32em}
+ .panel.buildPanel:has(.vistaShelf) .note{margin:0;padding:.12em .38em;font-size:14px;text-align:center}
+ .panel.buildPanel:has(.vistaShelf) .tabs{margin-block:0 .26em}
+ .panel.buildPanel:has(.vistaShelf) .vistaShelf{margin-top:.28em;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vistaCard{flex-direction:column;gap:.25em;padding:.18em .18em .41em}
+ .vistaPick{grid-template-columns:minmax(0,1fr) auto;width:100%;gap:.16em;font-size:14px}
+ .vistaPick>span:last-child{padding:0 .32em}
+ .vistaPic{grid-row:1/3;grid-column:1;min-height:48px;aspect-ratio:auto;height:min(25vh,105px)}
+ .vistaGame .vistaPic{grid-row:auto}
+}
+@media(max-height:355px) and (min-width:475px){.vistaCard .vistaPic{height:15vh}}
+
+@media(max-width:474px) and (min-height:500px) and (max-height:680px){
+ .panel.vistaGame .vistaPic{height:22vh}
+ .panel.vistaGame .note,.panel.buildPanel:has(.vistaShelf) .note{font-size:14px;padding:.2em .35em}
+ .panel.vistaGame>footer{padding-inline:.24em}
+ .panel.vistaGame .btn{font-size:1em;padding:.28em .49em}
+}
+@media(min-width:475px) and (max-height:575px){
+ .panel.buildPanel:has(.vistaShelf) .vistaCard{padding:.3em}
+ .panel.buildPanel:has(.vistaShelf) .vistaCard:first-child{justify-content:center}
+ .panel.buildPanel:has(.vistaShelf) .vistaCard .vistaPick{align-items:center}
+}
+@media(min-width:561px) and (max-width:720px) and (min-height:501px){.vistaGuest{left:40%}}
+@media(max-width:560px) and (max-height:499px){
+ .vistaGuest{left:47%;top:31%;width:61px}
+ #app[data-screen=home]:has(.vistaGuest) .hud{pointer-events:none}
+ #app[data-screen=home]:has(.vistaGuest) .hud [data-act]{pointer-events:auto}
+}
 
 .hdeco{position:absolute;width:clamp(48px,8.5vmin,96px);transform:translateX(-50%);z-index:1}.hdeco svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 2px rgba(40,30,20,.25))}
 .hd-lamp,.hd-scare{width:clamp(30px,5vmin,60px)}.hd-arch,.hd-fountain{width:clamp(60px,11vmin,120px)}
@@ -3461,7 +3650,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=1ac22a034246'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=3d2e99068158'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
