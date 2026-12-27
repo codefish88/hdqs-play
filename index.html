@@ -607,6 +607,19 @@ h3.d{font-size:1.15em;margin:.8em 0 .35em}
 .teq .chip{font-size:.92em;padding:.12em .54em;min-height:42px} .teq .chip.cur{background:var(--sun)}
 .thead button{min-height:42px}
 .troot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:center;margin:.5em 0 .2em}
+.signatureRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(5.4em,.82fr) minmax(0,1fr);align-items:center;justify-items:center;gap:.2em;padding:.48em .34em;margin:.42em 0;border:2px solid #ae762c;border-radius:18px;background:linear-gradient(110deg,#fff0bb,#fffcf0 52%,#ffe7a2);box-shadow:0 3px 0 #935f2830;text-align:center}
+.signatureWho,.signatureSlot{display:flex;align-items:center;justify-content:center;gap:.4em;color:#734619}
+.signatureWho>svg{width:4.8em;height:5em}
+.signatureRow small{display:block;font-size:.82em;line-height:1.35}
+.signatureWho b{display:block;font:1.05em var(--font-d)}
+.signatureSlot{flex-direction:column;gap:.22em;color:#305a37}
+.signatureSlot .btn{min-height:44px;padding:.16em .66em}
+@media(max-width:530px),(max-height:550px){
+  .signatureWho{flex-direction:column;gap:0}
+  .signatureWho>svg{height:3.3em;width:3.5em}
+  .signatureWho b{font-size:.96em}
+  .signatureSlot .btn{font-size:.96em;padding-inline:.4em}
+}
 .troot small{font:1em var(--font-d);color:#715639;text-align:center;text-wrap:balance}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3em;margin-top:.2em}
 .tcol{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.45);border-radius:16px;padding:.35em .1em .5em}
@@ -3650,7 +3663,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=3d2e99068158'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=f39d5afa3665'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
