@@ -227,6 +227,8 @@ button.chip:hover{filter:brightness(1.06)} button.chip:active{transform:translat
 @media(max-width:420px){.partyLogin,.partyInvite{padding:.5em;gap:.4em}.partyLogin .btn,.partyInvite .btn{padding-inline:.6em}}
 .partyStats{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;margin:.2em 0;font-size:.95em}
 .partyStats .teamChain{font-size:.88em}
+.partyRow .partySync{color:#8b450d;font-weight:bold}
+.partyRow .partyMoves{font-size:.84em;line-height:1.5;color:#35593a;overflow-wrap:anywhere}
 .partyActions{display:flex;gap:.55em;flex-wrap:wrap;justify-content:flex-end}
 .partyActions .btn{min-height:40px}
 @media(max-width:560px){
@@ -3663,7 +3665,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=f39d5afa3665'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=2db6918233be'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
