@@ -4402,6 +4402,76 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 @media(max-width:520px){.seaVoyage>.body{padding-inline:.45em}.seaChoices,.seaBosses{gap:.22em}.seaChoices b,.seaBosses b{font-size:.9em}.seaNav select{font-size:.94em}.seaVoyage>footer{padding-inline:.6em}.seaChart>footer .seaLink{font-size:.91em}}
 @media(max-height:480px){.seaChoices img,.seaBosses svg{height:52px}.seaVoyage>footer{padding-block:.18em}}
 
+
+.chartPass{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.32em}
+.chartPass .btn{padding:.3em .16em;font-size:.94em;min-height:42px;line-height:1.18}
+.chartPass .seaLink{white-space:normal}
+.caveDoor{display:flex;align-items:center;gap:.55em;color:#fffbe3;width:100%;text-align:left;border-radius:14px;padding:.26em .55em;background:linear-gradient(115deg,#113b59,#28586b 53%,#3a3e78);border:2px solid #31596a;margin-top:.4em}
+.caveDoor svg{width:2.75em;height:2.75em;flex:none}
+.caveDoor small{display:block;color:#b9faeb;line-height:1.4}
+.caveDoor strong{margin-left:auto;text-align:center;color:#fff39b;white-space:nowrap}
+.panel.cavePanel{width:min(100%,1050px);font-size:clamp(14px,1.42vw,19px);background:#fff3d2}
+.cavePanel>header{padding:.24em .8em}
+.cavePanel>header h2{font-size:1.23em}
+.cavePanel>.body{padding:.55em;display:grid;grid-template-columns:minmax(0,1fr) minmax(242px,32%);gap:.52em .75em;align-items:center;grid-template-areas:"scene head" "scene floors" "scene log";grid-template-rows:auto auto 1fr}
+.caveHead{grid-area:head;display:flex;align-items:center;gap:.4em;color:#875021}
+.caveHead b{white-space:nowrap;font-size:.92em}
+.caveHead select{flex:1;min-width:0;font:inherit;color:#fff9d9;background:#16556a;border-radius:10px;padding:.42em .4em;border:2px solid #153f54;font-weight:bold;text-overflow:ellipsis}
+.caveFloors,.caveTools,.cavePad,.caveLink{display:flex;justify-content:center;gap:.36em;align-items:stretch}
+.caveFloors{grid-area:floors}
+.cavePanel .body button{flex:1;min-width:0;padding:.35em .16em;border:2px solid #654527;background:#fffbee;border-radius:12px;font:inherit;font-weight:700;line-height:1.2;min-height:40px;box-shadow:0 2px #795630}
+.cavePanel .body button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.cavePanel .body .caveFloors button{font-size:.92em}
+.cavePanel .body button[aria-pressed=true],.cavePanel .body button.clue{background:#ffdc79}
+.cavePanel .body button:disabled{opacity:.55;box-shadow:none}
+.cavePanel .body button.shore,.cavePanel .body .cavePad button{color:white;border-color:#134957;background:#20717a;box-shadow:0 2px #153641}
+.caveScene{grid-area:scene;display:flex;justify-content:center;min-width:0}
+.caveBoard{display:block;width:min(100%,calc((100dvh - 122px) * 1.22222));height:auto;aspect-ratio:11/9;cursor:pointer;border-radius:16px;box-shadow:0 0 0 3px #173f4d,0 5px 0 #795630;touch-action:manipulation;outline:none}
+.caveLog{grid-area:log;align-self:stretch;display:flex;flex-flow:column;justify-content:center;gap:.55em;text-align:center}
+.caveLog p{line-height:1.42;margin:0}
+.caveLog .caveStory{font-size:1.08em;color:#6b4620}
+.caveGoal,.caveWon{padding:.42em;border-radius:10px;color:#fef1a5;background:#153951}
+.caveNote{min-height:3em;color:#475a47}
+.cavePanel .body .cavePad button{font-size:1.44em;padding:.18em}
+.caveLink{align-items:center;font-weight:700}
+.caveLink button:last-child{max-width:5em}
+.cavePanel .body .caveLog>.clue{flex:none}
+@media(max-width:720px) and (orientation:portrait){
+ .panel.cavePanel{font-size:clamp(14px,3.8vw,17px)}
+ .cavePanel>.body{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "floors" "scene" "log";grid-template-rows:auto auto auto auto;padding:.42em .5em .72em;gap:.46em}
+ .caveLog{gap:.4em}
+ .caveLog .caveStory{display:none}
+ .caveBoard{width:min(100%,max(270px,calc((100dvh - 380px)*1.22222)))}
+ .cavePanel .body .caveFloors button{min-height:34px;font-size:.89em}
+ .caveLog .caveNote{font-size:.94em;min-height:2.8em}
+ .caveLog .caveGoal{padding:.22em .12em}
+ .caveHead select{padding:.28em}
+ .cavePanel .body button{min-height:37px}
+}
+@media(max-width:720px) and (max-height:625px) and (orientation:portrait){
+ .overlay:has(.cavePanel){padding:5px 7px 10px}
+ .cavePanel>header{padding-block:.12em}
+ .cavePanel>.body{gap:.34em}
+ .cavePanel .body .caveFloors button{min-height:30px}
+ .caveBoard{width:min(100%,max(242px,calc((100dvh - 344px)*1.22222)))}
+ .cavePanel .body .caveLink button{min-height:32px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ .overlay:has(.cavePanel){padding:5px 8px 10px}
+ .panel.cavePanel{font-size:14px}
+ .cavePanel>header{position:absolute;top:.24em;right:.35em;border:0;padding:0;z-index:1}
+ .cavePanel>header h2,.caveStory{display:none}
+ .cavePanel>.body{gap:.35em .65em;padding:.35em .5em .65em;grid-template-columns:minmax(0,1fr) minmax(240px,42%)}
+ .caveHead{margin-right:2.65em}
+ .caveHead select,.caveGoal{padding:.28em}
+ .caveBoard{width:min(100%,calc((100dvh - 49px)*1.22222))}
+ .caveLog{gap:.36em}
+ .cavePanel .body button{min-height:30px;padding:.23em .08em}
+ .cavePanel .body .caveFloors button{font-size:.85em}
+ .caveLog .caveNote{min-height:2.7em;font-size:.91em}
+ .caveLink{font-size:.93em}
+}
+
 .roomChip,.title [data-act=lobby]{background:#b9edff}
 .roomPanel{width:min(100%,36em)}
 .roomPanel:has(.roomPeople){height:min(100%,37em)}
@@ -4672,7 +4742,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=1b7657413b67'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=b374de10c294'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
