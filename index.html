@@ -4393,6 +4393,33 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 }
 
 .went.seaCub .sp{filter:drop-shadow(0 0 3px white) drop-shadow(0 0 4px #fcc843)}
+.went.reef .wlab{background:#fff5c8;color:#1c534f;border-color:#2e6c65}
+.reefTrip .body{text-align:center}
+.reefRing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.27em;line-height:1.3;margin-bottom:.52em}
+.reefRing span{position:relative;font-size:.87em;border:2px solid #bdab85;border-radius:11px;padding:.4em .08em;background:#fffcec}
+.reefRing small{display:block;font-weight:bold;color:#695139}
+.reefRing .target{background:#ffe797;border-color:#ab631p}
+.reefRing [aria-current]{background:#b4ead6;border-color:#20695e}
+.reefRing span:after{content:"›";position:absolute;top:50%;right:-.54em;transform:translateY(-53%);z-index:1;font-size:1.13em;font-weight:bold;color:#564222;text-shadow:0 1px white}
+.reefRing span:last-child:after{content:"↶";top:0;right:-.24em}
+@media(max-width:380px),(max-height:410px){.reefRing span{font-size:12px}.reefTrip .body>p{font-size:.86em}}
+.reefChoices{margin:.65em 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+.reefChoices button{display:flex;align-items:center;flex-direction:column;color:var(--ink);font-size:1em;gap:.25em;border:2px solid;border-radius:18px;padding:.4em;box-shadow:0 3px 0}
+.reefChoices button:active{transform:translateY(2px)}
+.reefChoices small{background:#fff6b7;color:#744614;border-radius:10px;padding:.1em .5em}
+.reefChoices svg{width:min(90%,105px)}
+.reefScene{margin:.6em 0;position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:18px}
+.reefScene>svg{display:block;width:100%}
+.reefHit{position:absolute;transform:translate(-50%,-50%);width:21%;min-width:44px;aspect-ratio:1;border:none;border-radius:50%;background:transparent}
+.ride0 .reefHit{width:34%}
+.ride1 .reefHit{font-size:2em;width:14%;color:#fffccc;background:radial-gradient(#ffd528,#c1fe8122 70%);text-shadow:0 0 8px #ffea4b}
+@media(prefers-reduced-motion:no-preference){
+ .reefLeap{animation:reefLeap .75s ease-in-out}
+ .ride1 .reefHit{animation:reefLight .8s ease-in-out infinite alternate}
+}
+@keyframes reefLight{from{filter:drop-shadow(0 0 8px #fff89a)}to{filter:drop-shadow(0 0 2px #e7fab6)}}
+@keyframes reefLeap{0%{transform:translate(-32px,18px)}45%{transform:translate(-12px,-15px)}100%{transform:translate(0)}}
+@media(max-height:410px){.reefTrip .body{padding:.2em .5em}.reefTrip>header,.reefTrip>footer{padding:.3em}.reefTrip>header h2{font-size:1.05em}.reefChoices svg{width:44px}.reefChoices button{gap:0}.reefScene{margin:.2em auto;width:min(100%,236px)}}
 .went.seaCub .wlab{color:#815419;background:#fff6c7;border-color:#815419}
 .seaVoyage>footer{padding:.42em 1em .58em;border-top:2px dashed #d6c5aa}
 .seaVoyage>footer b{font-size:.92em}
@@ -4403,9 +4430,136 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 @media(max-height:480px){.seaChoices img,.seaBosses svg{height:52px}.seaVoyage>footer{padding-block:.18em}}
 
 
-.chartPass{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.32em}
+
+.panel.wildPanel{width:min(1030px,100%);background:#fff4dc;color:#493324;font-size:clamp(14px,1.32vw,18px)}
+.wildPanel>.body{display:grid;grid-template-columns:minmax(0,1.73fr) minmax(240px,1fr);gap:1em;align-items:center;padding:.72em}
+.wildMap{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);aspect-ratio:4/3;border:3px solid #193f4a;border-radius:18px;overflow:hidden;background:#2987a6}
+.wildMap canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wildMap button{min-width:0;min-height:0;position:relative;background:transparent;display:flex;justify-content:center;align-items:center;padding:0}
+.wildMap button svg{position:absolute;top:2%;height:69%;max-width:94%;filter:drop-shadow(1px 2px 1px #162c49aa)}
+.wildMap button span{position:absolute;bottom:4%;font-size:clamp(11px,1.08vw,15px);white-space:nowrap;color:white;line-height:1.4;background:#11364ce8;border-radius:8px;padding:0 .42em}
+.wildMap button[aria-current] span{background:#00664e;box-shadow:0 0 0 2px #9cfbd5}
+.wildMap button[aria-pressed=true],.wildMap button:hover{background:#ffd84f36;box-shadow:inset 0 0 0 3px #ffea79;border-radius:9px}
+.wildMap button[aria-pressed=true] span{color:#4d250e;background:#ffed96}
+.wildMap.terrain button svg,.wildMap.terrain button:not([aria-current]):not([aria-pressed=true]) span{display:none}
+.wildMap.terrain button[aria-pressed=true]{background:transparent}
+.wildMap.terrain button span{font-size:clamp(10px,1vw,13px)}
+.wildKey button{background:#115565;color:white;border-radius:16px;font-size:.92em;min-height:32px;padding:.26em .79em;font-weight:700}
+.wildKey,.wildInfo h3{display:flex;justify-content:space-between;align-items:center;gap:.4em;color:#105958}
+.wildKey{padding:.45em .3em 0}
+.wildInfo h3{font-size:1.27em;flex-wrap:wrap}
+.wildInfo h3 small{font:600 .68em/1.3 var(--font);color:#704728}
+.wildInfo p{margin:.55em 0;line-height:1.5}
+.wildChoices,.wildNext>div{display:grid;gap:.45em;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wildChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wildChoices .btn,.wildNext .btn{font-size:.9em;line-height:1.25;padding:.38em .1em;min-height:42px;white-space:normal}
+.wildNext{margin-top:1em;border-top:2px dashed #ac9069;padding-top:.6em}
+.wildNext b{display:block;margin-bottom:.45em}
+.wildPanel footer .btn{min-height:42px;padding:.4em .8em}
+.wildSeal{width:7em;margin:auto}
+.went.front .wlab{top:auto;bottom:calc(var(--ts) * var(--s) * .98);background:#174f55;color:#fff7d8;border:2px solid #ffd57c;border-radius:8px;padding:.12em .4em;white-space:nowrap;text-shadow:none}
+.went.front .sp{filter:drop-shadow(0 3px 1px #20302266)}
+.seaChart .ocean>button b{flex-direction:column;line-height:1.1;border-radius:13px;padding:.2em .52em}
+.seaChart .ocean>button b:after{display:none}
+.seaChart .ocean>button b small{font-size:.72em;font-weight:bold;color:#20625d}
+.seaChart .ocean>button .chartMark{display:none}
+.seaChart>header .wideLand,.seaVoyage>header .wideLand,.watlas>header .wideLand{display:flex;align-items:center;background:#16596c;color:#fff4be;border:2px solid #17374b;border-radius:22px;gap:.2em;padding:.1em .8em .1em .35em;font-weight:bold;font-size:.95em;margin-left:auto;margin-right:.42em;min-height:38px}
+.wideLand svg{width:2.15em;height:2.15em}
+@media(max-width:700px) and (orientation:portrait){
+ .wildPanel>.body{display:flex;flex-direction:column;gap:.45em;padding:.42em .5em}
+ .wildPanel>.body>*{width:100%}
+ .wildStage{max-width:490px}
+ .wildMap button svg{height:65%}
+ .wildMap button span{padding:0 .18em;font-size:clamp(9.5px,2.86vw,13px)}
+ .wildPanel footer{padding:.36em .45em .65em;gap:.37em}
+ .wildPanel footer .btn{font-size:.94em;padding:.35em .48em}
+ .wildNext{margin-top:.7em;padding-top:.48em}
+ .wildInfo p{margin:.3em 0}
+ .wildChoices .btn{font-size:.9em}
+ .wildInfo h3{font-size:1.17em}
+}
+@media(max-width:420px),(max-height:480px){
+ .panel>header .wideLand{font-size:12px;min-height:32px;padding:.14em .52em}
+ .wideLand svg{width:1.55em;height:1.55em}
+ .panel:has(.wideLand)>header{padding:.29em .48em}
+ .panel:has(.wideLand)>header h2{font-size:1.09em}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .wildPanel>header,.wildPanel>footer{padding:.16em .58em}
+ .wildStage{position:sticky;top:0;align-self:start}
+ .wildMap{max-width:calc((100dvh - 160px)*1.333);margin:auto}
+ .wildMap button span{max-width:100%;overflow:hidden}
+ .wildMap button:not([aria-pressed=true]):not([aria-current]) span{display:none}
+ .wildMap button:not([aria-pressed=true]):not([aria-current]) svg{height:86%;top:7%}
+ .wildKey{justify-content:center;font-size:12px;padding-top:3px;gap:1em}
+ .wildKey b{display:none}
+ .wildPanel>header h2{font-size:1.1em}
+ .wildPanel>.body{grid-template-columns:minmax(0,1.4fr) minmax(212px,1fr);gap:.5em;align-items:start;padding:.38em}
+ .wildMap button span{font-size:10px;padding:0 .18em}
+ .wildMap button svg{height:64%}
+ .wildNext{margin-top:.4em;padding-top:.4em}
+ .wildPanel .btn{min-height:33px}
+}
+
+
+.cavePanel .body button.twinInvite{color:#fff5d5;background:linear-gradient(115deg,#7d3b47,#553766 50%,#14696b);border-color:#3a3041;font-weight:bold}
+.cavePanel .body button.twinInvite{min-height:34px}
+@media(max-height:525px) and (orientation:landscape){
+ .cavePanel:not(.twinPanel) .caveHead b{display:none}
+ .cavePanel .body .caveHead .twinInvite{font-size:.9em;padding:.2em}
+ .cavePanel .body .caveHead select{font-size:.92em}
+}
+.twinPanel .caveHead button{max-width:6em}
+.twinPanel .caveFloors{align-items:center}
+.twinPanel .caveFloors button[data-who]{display:flex;align-items:center;justify-content:center;background:#fffbed;border:2px solid #c2b59b;color:#544032;font-weight:700;padding:0;line-height:1.25}
+.twinPanel .caveFloors button[data-who="0"][aria-pressed=true]{background:#ffdda4;border-color:#bb5b1b}
+.twinPanel .caveFloors button[data-who="1"][aria-pressed=true]{background:#a0efe2;border-color:#126b6e}
+.twinPanel .caveFloors button[data-who] svg{width:2.9em;height:3.2em}
+.twinPanel .caveFloors small{display:block;font-size:.86em;font-weight:600;line-height:1.32}
+.twinPanel .caveFloors button[data-twin=pal]{max-width:3.9em;font-size:.83em}
+.twinPanel .twinPawn.chosen .twinHalo{stroke:#fffce5;stroke-width:8;filter:drop-shadow(0 4px 3px #714237)}
+.twinPanel .cavePad[data-who="0"] button[data-move]{background:#9c481b;border-color:#793c12;box-shadow:0 2px #5e3d24}
+.twinFooter{font-size:.83em;font-weight:600;color:#704e34}
+.twinPanel .caveHead select{font-size:.9em}
+.cavePanel .caveHead .twinInvite{flex:none;min-height:32px;padding:.1em .5em}
+.twinPanel .caveFloors button[data-who] span{white-space:nowrap}
+.cavePanel .caveLink small{font-size:.76em}
+.cavePanel .caveLink button{font-size:.91em}
+@media(max-width:370px),(max-height:460px){
+ .twinPanel .caveFloors button[data-who] svg{width:2.4em;height:2.9em}
+ .twinPanel .caveLog{gap:.4em}
+ .twinPanel .caveHead button{font-size:.82em}
+ .twinPanel .twinFooter{font-size:.76em}
+ .twinPanel .caveFloors button[data-who]{font-size:.84em}
+ .twinPanel .caveFloors button[data-twin=pal]{max-width:3.4em;font-size:.8em}
+ .cavePanel .body .caveLink button{font-size:.82em}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .twinPanel .twinFooter{display:none}
+ .twinPanel .caveLog .caveNote{font-size:.91em}
+ .cavePanel.twinPanel>.body{grid-template-columns:minmax(0,1fr) minmax(258px,45%)}
+}
+@media(max-width:720px) and (orientation:portrait){
+ .twinPanel .caveLog .caveNote{min-height:2.9em}
+ .twinPanel .caveHead select{height:36px}
+ .twinPanel .caveHead button{min-height:36px}
+}
+
+.seaExcursions{display:grid;grid-template-columns:1fr 1fr;gap:.42em;margin:.42em 0}
+.seaExcursions button{display:flex;gap:.35em;align-items:center;text-align:left;background:#dcf2de;border:2px solid #327765;border-radius:14px;padding:.35em;color:#19494d;font-weight:bold}
+.seaExcursions button:first-child{background:#fff0cf;color:#6c4020;border-color:#ac702f}
+.seaExcursions svg{flex:none;width:2.35em;height:2.35em}
+.seaExcursions small{display:block;line-height:1.34;font-size:.78em;font-weight:500}
+@media(max-width:400px){.seaExcursions button{font-size:.91em}.seaExcursions svg{width:1.75em;height:1.75em}}
+
+
+.chartPass{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32em}
 .chartPass .btn{padding:.3em .16em;font-size:.94em;min-height:42px;line-height:1.18}
-.chartPass .seaLink{white-space:normal}
+.chartPass .btn{display:block;min-width:0;white-space:nowrap}
+.chartPass small{display:block;font-size:.82em;font-weight:600;margin-top:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chartPass .btn.twinEntry{color:#fff5d5;background:linear-gradient(115deg,#7d3b47,#553766 50%,#14696b);border-color:#3a3041}
+@media(max-width:410px){.chartPass .btn{font-size:min(.94em,4vw)}}
+@media(max-height:525px) and (orientation:landscape){.chartPass .btn{font-size:13px}}
 .caveDoor{display:flex;align-items:center;gap:.55em;color:#fffbe3;width:100%;text-align:left;border-radius:14px;padding:.26em .55em;background:linear-gradient(115deg,#113b59,#28586b 53%,#3a3e78);border:2px solid #31596a;margin-top:.4em}
 .caveDoor svg{width:2.75em;height:2.75em;flex:none}
 .caveDoor small{display:block;color:#b9faeb;line-height:1.4}
@@ -4686,6 +4840,26 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
  .dtGame .btn{font-size:.97em;padding-inline:.5em}
 }
 </style>
+<style>
+.panel.rtOuterPanel{background:#fff3d6;width:min(100%,530px)}
+.rtOuterPanel>.body{padding:.5em .6em;display:grid;grid-template-columns:minmax(0,1fr);gap:.5em;align-items:center}
+.rtOuterMap{position:relative;border-radius:18px;border:3px solid #164960;background:radial-gradient(#3098a2,#15445f);aspect-ratio:1;margin:auto;width:min(100%,52vh);overflow:hidden}
+.rtOuterArt{width:100%;height:100%;position:absolute;inset:0}
+.rtOuterMap button{position:absolute;transform:translate(-50%,-50%);width:15%;height:15%;border-radius:50%;background:transparent;color:#232244;font:bold clamp(14px,3vh,22px) var(--font-b)}
+.rtOuterMap button[aria-pressed=true]{outline:3px solid #ffe571;background:#ffd863b3}
+.rtOuterPick{text-align:center;display:grid;grid-template-columns:1fr 1fr;gap:.35em;align-items:center}
+.rtOuterPick>*{grid-column:span 2}.rtOuterPick p{margin:0;font-size:.88em;line-height:1.3}
+.rtOuterPick .btn{padding:.3em .16em;min-height:39px}
+.rtOuterPick .btn:not(.go){grid-column:span 1;font-size:.9em}
+.rtLocalMap{text-align:center}
+.rtLocalMap .btn.rtOuterDoor{min-height:34px;font-size:.93em;padding:.18em .6em;line-height:1.12}
+@media(orientation:landscape){
+ .panel.rtOuterPanel{width:min(100%,860px)}
+ .rtOuterPanel>.body{grid-template-columns:1.3fr 1fr}
+ .rtOuterMap{width:min(100%,calc(100dvh - 109px))}
+}
+@media(max-height:400px){.rtOuterPanel>.body{font-size:14px}.rtOuterPick .btn{min-height:34px}.rtOuterPanel>header{padding:.28em .8em}}
+</style>
 </head>
 <body>
 <div id="app" data-screen="title">
@@ -4742,7 +4916,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=b374de10c294'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=4620f24546fb'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
