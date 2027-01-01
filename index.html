@@ -3545,6 +3545,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .chartPins button[aria-pressed=true],.chartPins button:hover{background:#fff0ba;border-color:#976426}
 .chartPins small{font-size:.84em;color:#48654c}
 .chartPins .later small{color:#925039}
+.chartPins .foeLv{color:#8c371f;font-weight:bold}
 .chartGuide{grid-area:guide;min-width:0;display:grid;gap:.6em}
 .chartLead{border:2px solid #bfa372;border-radius:18px;background:#fff9dd;padding:.75em;box-shadow:0 3px #dfc99e}
 .chartKicker{display:flex;align-items:center;justify-content:space-between;gap:.25em;font-size:.92em;color:#925039;font-weight:bold}
@@ -4553,6 +4554,79 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 @media(max-width:400px){.seaExcursions button{font-size:.91em}.seaExcursions svg{width:1.75em;height:1.75em}}
 
 
+
+.huntDoor{width:100%;display:flex;align-items:center;gap:.48em;padding:.14em .58em .14em .34em;min-height:44px;border-radius:14px;background:linear-gradient(105deg,#123f50,#157067);color:#fff5cb;border:2px solid #253440;box-shadow:0 2px #684333;font-weight:bold}
+.huntDoor svg{width:2.55em;height:2.55em;flex:none;filter:drop-shadow(0 2px 0 #12263668)}
+.huntDoor b{font:1.12em var(--font-d);white-space:nowrap;color:#ffdf71}
+.huntDoor span{font-size:.87em;flex:1}.huntDoor strong{font-size:1.42em}
+.seaVoyage .huntDoor{margin:.42em 0}
+.panel.huntPanel{max-width:790px;font-size:clamp(14px,2.1vw,18px)}
+.huntPanel>.body{padding:.55em .85em .8em}
+.huntPanel>header,.huntPanel>footer{padding:.42em .8em .6em;gap:.45em}
+.huntPanel>footer{border-top:2px dashed #79552b55;align-items:center}
+.huntPanel>footer .btn{font-size:1.05em;min-height:44px;padding:.32em .8em}
+.huntPanel>footer .go{flex:1;max-width:19em}
+.huntBook{border:2px solid #13404c;background:#146264;color:#fff2b4;font-weight:bold;padding:.22em .66em;border-radius:20px;min-height:36px}
+.huntPlan{font-size:.95em;line-height:1.55;color:#473326;margin:.15em 0 .6em}
+.huntPlan b{display:block;color:#104e55;font-size:1.1em}
+.huntTours{display:grid;gap:.48em;grid-template-columns:repeat(2,minmax(0,1fr))}
+.huntTours button{display:flex;align-items:center;gap:.55em;text-align:left;min-width:0;border:2px solid #b59972;background:#fffaf0;padding:.48em;border-radius:16px;line-height:1.38}
+.huntTours button[aria-current=true]{background:#ffedaf;border-color:#965529;box-shadow:0 2px #965529}
+.huntTours button:last-child{grid-column:1/-1}
+.huntTours svg{flex:none;width:4.65em;height:4.65em}
+.huntTours span{flex:1;min-width:0}
+.huntTours b,.huntTours small{display:block}
+.huntTours b{color:#0c5a59;font-size:1.05em}
+.huntTours small{color:#6c4833;font-size:.91em}
+.huntTours strong{color:#93421d;font-size:1.45em}
+.huntRest{color:#9a3919;font-weight:bold}
+@media(max-width:700px){
+  .huntTours{grid-template-columns:1fr}
+  .huntTours svg{width:4em;height:4em}
+  .huntPanel>header .huntBook{font-size:clamp(12px,3.6vw,15px);padding:.26em .5em}
+  .huntPanel>header h2{font-size:clamp(15px,4.7vw,20px)}
+}
+.huntTabs,.huntPick,.huntLevel{display:flex;align-items:stretch;gap:.36em}
+.huntTabs button,.huntZones button,.huntPick button,.huntLevel button{min-width:0;flex:1;border:2px solid #b59972;background:#fffaf0;border-radius:12px;min-height:43px;padding:.2em;line-height:1.28}
+.huntTabs button{font-weight:bold}
+.huntTabs button[aria-pressed=true]{background:#175e65;color:#fff6cd;border-color:#163b45}
+.huntLevel{align-items:center;justify-content:center;margin:.52em 0;color:#553c2a;font-weight:bold;font-size:.94em;flex-wrap:wrap}
+.huntLevel button{flex:none;padding:.24em .6em;min-height:36px;color:#0e6256}
+.huntZones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+.huntZones.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.huntZones small,.huntPick small{display:block;font-size:.86em;color:#185b55;font-weight:bold}
+.huntZones button[aria-pressed=true],.huntPick button[aria-pressed=true],.huntLevel button[aria-pressed=true]{background:#ffea9c;border-color:#995c20;box-shadow:0 2px #99642e}
+.huntScene{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:.75em;margin-top:.7em}
+.huntMap{position:relative;border-radius:16px;overflow:hidden;border:2.5px solid var(--ink);background:#2684a5}
+.huntMap canvas{width:100%;height:auto;display:block}
+.huntMap small{display:block;background:#143c4a;color:#fff6dc;text-align:center;padding:.38em .1em;font-weight:bold}
+.huntPick button{padding:.25em .08em}
+.huntPick svg{height:clamp(54px,10vh,88px);width:88%;display:block;margin:auto}
+.huntDetail h3{display:flex;align-items:center;gap:.5em;font:1.28em var(--font-d);color:#114e56;margin:.45em 0 .15em}
+.huntDetail em{font:bold .8em system-ui;color:#fff7df;background:#a53e22;border-radius:20px;padding:.1em .55em}
+.huntDetail p{line-height:1.45;margin:.26em 0}
+.huntTrail{color:#744419;font-weight:bold;line-height:1.48;border-top:2px dashed #926d455e;padding-top:.36em;margin-top:.5em}
+.huntHint{font-size:.87em;color:#644b35}
+@media(max-width:630px) and (orientation:portrait){
+  .huntPanel>.body{padding:.45em .54em}
+  .huntScene{grid-template-columns:1fr;gap:.5em}
+  .huntMap{width:min(100%,34vh);margin:auto}
+  .huntZones button{font-size:clamp(13px,3.75vw,16px)}
+  .huntPick svg{height:clamp(44px,8vh,72px)}
+  .huntPick small,.huntPick b{display:inline;font-size:.92em}
+  .huntPick b{margin-right:.18em}
+  .huntTabs button{line-height:1.15}
+}
+@media(max-height:480px){
+ .huntPanel>header,.huntPanel>footer{padding-block:.16em .38em}
+ .huntPanel>header h2{font-size:1.1em}
+ .huntLevel{margin:.22em 0}
+ .huntMap{max-width:44vh;margin:auto}
+ .huntScene{grid-template-columns:40% 1fr;gap:.4em}
+ .huntPick svg{height:42px}
+ .huntPick small,.huntPick b{display:inline;font-size:.91em}
+}
+
 .chartPass{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32em}
 .chartPass .btn{padding:.3em .16em;font-size:.94em;min-height:42px;line-height:1.18}
 .chartPass .btn{display:block;min-width:0;white-space:nowrap}
@@ -4916,7 +4990,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=4620f24546fb'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=f3d6da79501f'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
