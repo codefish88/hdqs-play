@@ -5102,6 +5102,15 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .panel.ashDialog{border:2px ridge #dcac6b;border-radius:5px;background:linear-gradient(130deg,#242331,#141823);color:#e7dfd7;box-shadow:0 20px 55px #050709b3;width:min(94vw,620px)}
 .panel.ashDialog>header{color:#ffe2ab;border-bottom:1px solid #897050;background:linear-gradient(100deg,#412b28,#191921)}
 .panel.ashDialog>header h2::before{width:.52em;height:.52em;border-radius:0;transform:rotate(45deg);background:#a64626;border:2px solid #f0c178;box-shadow:0 0 9px #ce663c78}
+.panel.ashDialog.ashChart{width:min(96vw,850px)}
+.ashCompass,.ashLegend{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;color:#f8dca0;font-size:.9em}
+.ashLegend{color:#eee;justify-content:center;gap:5px 1em}
+.ashChart .ashList.ashZones,.ashChart .ashList.ashHunts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ashChart .ashList.ashHunts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ashChart .ashList button{padding:.4em .2em;cursor:pointer}
+.ashChart .ashList button.lit{color:#91ffe3;border-color:#7bc6b3;background:#173035}
+.ashChart button small{display:block;opacity:.86;font-weight:normal}
+@media(max-width:480px){.ashChart .ashList button,.ashChart .ashLegend{font-size:12px}.ashChart .ashList button small{font-size:11px}.ashCompass{font-size:13px}}
 .ashAtlas{cursor:pointer;touch-action:manipulation;background:radial-gradient(#49393340,transparent);max-height:42vh;object-fit:contain}
 .ashTop button,.ashGoal,.ashMini,.ashSkill,.ashLobby nav button{cursor:pointer}
 .ashSkill svg{pointer-events:none}
@@ -5482,7 +5491,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=f571e3e2988e'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=6f8a75f63a31'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
