@@ -5070,15 +5070,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .ashWelcome h1{font-family:serif;letter-spacing:.19em;color:#f4d4a3;font-size:clamp(32px,6vmin,70px);text-shadow:0 0 24px #fb784976;line-height:1.2}
 .ashWelcome p{letter-spacing:.35em;color:#e6a15e}
 .ashLobby>p{font-size:.95em;color:#e5cdb4}
-.ashJobs{width:min(100%,1040px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px)}
-.ashJobs button{background:radial-gradient(ellipse at 50% 38%,#ffffff09,transparent 52%),linear-gradient(165deg,#30313b,#10131c 70%);border:1px solid #846844;outline:1px solid #cba76466;outline-offset:-6px;box-shadow:0 16px 37px #070b1399;padding:10px 14px 19px;color:#e5dfd4;transition:transform .2s}
-.ashJobs button:hover,.ashJobs button:focus-visible{transform:translateY(-4px);border-color:var(--ash-hue)}
-.ashJobs canvas{display:block;margin:auto;width:min(100%,34vh);height:auto}
-.ashJobs h2{font-family:serif;font-weight:700;letter-spacing:.12em;font-size:1.45em}
-.ashJobs small,.ashJobs h2{color:var(--ash-hue)}
-.ashJobs p{text-align:left;font-size:.93em;line-height:1.65;margin:.6em .6em 1em;color:#dbd1c3;min-height:4.8em}
-.ashJobs b,.ashLobby nav button,.ashRow button,.ashList button,.ashTop button,.ashUse{display:inline-block;border:1px solid #b8965f;color:#ffe3b4;background:linear-gradient(#473436,#241d27);font-weight:bold;padding:.55em 1em}
-.ashJobs b{width:92%;background:linear-gradient(#69392a,#402321);letter-spacing:.07em}
+.ashLobby nav button,.ashRow button,.ashList button,.ashTop button,.ashUse{display:inline-block;border:1px solid #b8965f;color:#ffe3b4;background:linear-gradient(#473436,#241d27);font-weight:bold;padding:.55em 1em}
 .ashLobby nav{display:flex;gap:9px;justify-content:center;margin-bottom:auto}
 .ashPlay{touch-action:none;overflow:hidden;font-size:clamp(13px,1vw,16px)}
 .ashStage{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -5111,7 +5103,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .panel.ashDialog>header{color:#ffe2ab;border-bottom:1px solid #897050;background:linear-gradient(100deg,#412b28,#191921)}
 .panel.ashDialog>header h2::before{width:.52em;height:.52em;border-radius:0;transform:rotate(45deg);background:#a64626;border:2px solid #f0c178;box-shadow:0 0 9px #ce663c78}
 .ashAtlas{cursor:pointer;touch-action:manipulation;background:radial-gradient(#49393340,transparent);max-height:42vh;object-fit:contain}
-.ashTop button,.ashGoal,.ashMini,.ashSkill,.ashJobs button,.ashLobby nav button{cursor:pointer}
+.ashTop button,.ashGoal,.ashMini,.ashSkill,.ashLobby nav button{cursor:pointer}
 .ashSkill svg{pointer-events:none}
 .panel.ashDialog>header h2,.panel.ashDialog h3{font-family:serif;color:#ebc68e;font-weight:bold}
 .panel.ashDialog>footer{border-top:1px solid #665543;gap:6px}
@@ -5123,9 +5115,6 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .ashList{display:flex;flex-wrap:wrap;gap:.5em}.ashList button:disabled,.ashRow button:disabled{opacity:.55}
 @media(max-width:710px){
  .ashLobby{padding-top:12px;gap:10px}.ashWelcome h1{font-size:30px}.ashWelcome svg{width:50px}
- .ashJobs{display:flex;flex-direction:column;gap:9px}
- .ashJobs button{display:grid;grid-template-columns:34% 1fr;align-items:center;padding:11px 10px 10px 0}
- .ashJobs canvas{width:116%;margin-left:-6%}.ashJobs p{min-height:0;line-height:1.4;margin:4px 2px 6px}.ashJobs h2{font-size:1.29em}.ashJobs b{padding:5px;font-size:12px}
  .ashGoal,.ashMini{left:6px}.ashGoal{padding:.35em .52em}.ashTop{right:6px;gap:4px}.ashTop button{font-size:12px;padding:.55em .55em}
  .ashMini{width:94px;top:calc(max(12px,env(safe-area-inset-top)) + 4.1em)}
  .ashMessage{top:calc(max(12px,env(safe-area-inset-top)) + 4.1em);left:105px;right:6px;max-width:none;transform:none;font-size:12px}
@@ -5137,8 +5126,64 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 @media(max-height:480px){
  .ashActions{padding:3px}.ashSkill{height:44px}.ashOrb{width:48px}.ashOrb b{font-size:1em}.ashSkill small{display:none}
  .ashUse{bottom:69px;padding:.36em .8em}.ashMessage{left:50%;top:9px;transform:translateX(-50%);width:47%;font-size:11px}.ashMini{width:84px}
- .ashLobby{padding-block:10px}.ashJobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ashJobs button{display:block;padding:6px 5px 9px}
- .ashJobs canvas{width:110px;margin:auto}.ashJobs p{display:none}.ashWelcome svg{width:40px}.ashWelcome p{display:none}.ashLobby>p{display:none}.ashJobs h2{font-size:1.1em}.ashJobs small{display:block;margin-bottom:6px}
+ .ashLobby{padding-block:10px}.ashWelcome p{display:none}
+}
+.ashCamp{width:min(96%,790px);display:grid;grid-template-columns:38% 1fr;gap:3%;align-items:center;background:linear-gradient(125deg,#262831,#1a1920 65%);border:1px solid #aa8153;outline:1px solid #ba91544d;outline-offset:-6px;box-shadow:0 16px 37px #070b1399;padding:clamp(20px,3vw,40px);text-align:left}
+.ashPortrait{background:radial-gradient(ellipse at 50% 48%,#e19a5052,transparent 69%);position:relative;text-align:center}
+.ashPortrait::before{content:'';position:absolute;bottom:3%;left:10%;width:80%;height:12%;border-radius:50%;border:1px solid #ffd69461;box-shadow:0 0 0 4px #a875361a,0 0 0 6px #fcd78830;background:#0507179c}
+.ashPortrait svg{width:94%;max-height:42vh;position:relative;vertical-align:middle}
+.ashRecord h2{letter-spacing:.04em;color:#ffe7ba;font-size:clamp(21px,2.2vw,32px);line-height:1.4}
+.ashRecord h2 small{font-size:.62em;color:#e2ab6a;white-space:nowrap}
+.ashRecord p{color:#efd6b1;font-size:.94em;line-height:1.6}
+.ashRecord .ashHelp{color:#c3b8ae;font-size:.83em}
+.ashKnown{display:flex;flex-wrap:wrap;gap:7px;margin:.9em 0}.ashKnown span{flex:auto;text-align:center}
+.ashKnown span{padding:.4em .6em;background:#242735;border-left:2px solid #809caf;color:#f4f0e7;font-size:14px}
+.ashKnown span.art{background:linear-gradient(105deg,#532c21,#372329);border-color:#f3b45e;color:#ffdf9d}
+.ashKnown small{display:block;font-size:11px;color:#bcbdc8;margin-bottom:.2em}
+.ashKnown .art small{color:#f4b174}
+.ashBegin{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;padding:.7em .85em;background:linear-gradient(110deg,#883e25,#492327);color:#ffebcb;border:1px solid #d09a56;font-weight:700;margin-top:10px;cursor:pointer}
+.ashBegin small{font-size:.8em;color:#ffdb9f}.ashBegin:hover{filter:brightness(1.18)}
+.ashChoices{display:flex;gap:5px;position:sticky;top:0;background:#1d1d29;padding-block:5px}
+.ashChoices button{flex:1;background:#272633;color:#e3d8ca;border:1px solid #83725a;padding:6px 0;font-size:.9em}
+.ashChoices button[aria-pressed=true]{color:#ffe2a4;border-color:#f9c261;background:#643323}
+.ashOption{border-top:1px solid #997e573d;font-size:.94em}.ashOption b{color:#ffdd9f}.ashOption small{display:block;color:#b7cedd;margin-block:4px}
+.ashIdentity{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 3.4em);background:linear-gradient(90deg,transparent,#11121edb 24%);text-align:right;color:#ffdea0;line-height:1.5;padding:4px 9px 4px 34px;pointer-events:none;text-shadow:0 1px 3px #000}
+.ashIdentity small{display:block;color:#f1e6d6}
+.ashSkill.art{background:radial-gradient(#543564,#251932);border-color:#ba8ee2}.ashSkill.art svg{fill:#e7c7ff}
+.ashSkill em{position:absolute;top:10%;font-size:1.3em;font-weight:bold;font-style:normal;text-shadow:0 1px 2px #000}.ashSkill.cool b{color:#bbb2af}
+@media(max-width:710px){
+ .ashCamp{grid-template-columns:1fr;gap:6px;padding:16px;width:min(100%,435px);text-align:center}
+ .ashPortrait svg{height:clamp(112px,23vh,206px)}.ashPortrait::before{left:30%;width:40%}
+ .ashKnown{justify-content:center;gap:4px;margin:7px 0}.ashKnown span{font-size:12px}
+ .ashRecord p{font-size:13px}.ashRecord .ashHelp{font-size:12px}.ashBegin{font-size:14px}
+ .ashLobby nav button{font-size:13px;padding:.55em .9em}
+ .ashIdentity{top:calc(max(12px,env(safe-area-inset-top)) + 36px);right:5px;font-size:12px}
+ .ashTop button{font-size:11px;padding:7px 6px}.ashGoal{font-size:12px}
+ .ashMessage{top:calc(max(12px,env(safe-area-inset-top)) + 83px)}
+ .ashSkill b{font-size:clamp(10px,1.95vw,12px)}
+}
+@media(max-width:530px){
+ .ashBelt{align-items:flex-end}.ashOrb{width:12vw;margin-bottom:8px}
+ .ashActions{flex-wrap:wrap;justify-content:center;flex:1}
+ .ashActions .ashSkill{flex:1 0 18%;height:51px}
+ .ashActions:has(.skill5,.skill6) .ashSkill{flex-basis:23%;height:49px}
+ .ashActions .skill5,.ashActions .skill6{order:1}
+ .ashActions .skill4{order:2}.ashActions .skill3{order:3}
+ .ashSkill b{font-size:10px}.ashSkill svg{height:43%}
+ .ashUse{bottom:130px}
+ .ashGoal{max-width:49vw}
+ .ashTop{gap:2px}.ashTop button{font-size:12px;padding:8px 6px}
+ .ashIdentity{top:calc(max(12px,env(safe-area-inset-top)) + 39px)}
+ .ashChoices button{font-size:12px}
+ .ashOption small{font-size:12px}
+}
+@media(max-height:480px){
+ .ashCamp{grid-template-columns:26% 1fr;text-align:left;width:min(96%,670px);padding:14px;gap:10px}
+ .ashKnown{margin:5px 0;justify-content:flex-start;gap:3px}.ashKnown span{font-size:11px;padding:4px}.ashKnown small{font-size:10px}
+ .ashRecord h2{font-size:18px}.ashRecord .ashHelp{font-size:11px}.ashBegin{margin-top:4px;padding:6px 10px}
+ .ashRecord p,.ashLobby nav button{font-size:12px}.ashWelcome svg{width:32px}.ashWelcome h1{font-size:24px}
+ .ashIdentity{font-size:11px;right:5px;top:48px}.ashMessage{top:8px;width:38%}
+ .ashSkill b{font-size:10px}.ashSkill svg{height:40%}
 }
 .roomChip,.title [data-act=lobby]{background:#b9edff}
 .roomPanel{width:min(100%,36em)}
@@ -5437,7 +5482,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=7a5e5699a4ec'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=f571e3e2988e'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
