@@ -1071,6 +1071,11 @@ h3.d{font-size:1.15em;margin:.8em 0 .35em}
 .wstops svg{width:100%;height:100%;max-height:2em}
 .wlegend .chip{font-size:.87em;margin-bottom:.45em}
 .wlegend .note{text-align:left;margin-top:.4em}
+.wlegend .huntDoor,.wildInfo .huntDoor{display:grid;grid-template-columns:auto 1fr auto;gap:0 .38em;padding:.3em .5em}
+.wlegend .huntDoor svg,.wildInfo .huntDoor svg{grid-row:1/3}
+.wlegend .huntDoor strong,.wildInfo .huntDoor strong{grid-area:1/3/3/4}
+.wlegend .huntDoor b,.wildInfo .huntDoor b{font-size:1em}
+.wlegend .huntDoor span,.wildInfo .huntDoor span{overflow-wrap:anywhere}
 .panel.watlas>footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45em;padding:.5em .7em .75em;border-top:2px dashed #d6c4a8}
 .watlas footer span{display:block;font-size:.89em}
 .watlas footer button{font-size:1em;padding:.35em .8em;min-height:42px}
@@ -4728,6 +4733,22 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .wildNext{margin-top:1em;border-top:2px dashed #ac9069;padding-top:.6em}
 .wildNext b{display:block;margin-bottom:.45em}
 .wildPanel footer .btn{min-height:42px;padding:.4em .8em}
+.wildRoadDoor{display:flex;align-items:center;justify-content:center;gap:.3em;color:#fff4c4;background:#126b68;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:15px;min-height:32px;padding:.18em .62em;font-size:clamp(12px,1vw,15px);font-weight:bold}
+.wildRoadDoor svg{height:1.5em;width:1.5em}
+.wildMap.wildRoadChart canvas{z-index:0;cursor:crosshair;touch-action:manipulation}
+.wildTripTarget,.wildTripList button{display:flex;gap:.6em;align-items:center;text-align:left}
+.wildTripTarget svg{width:4.6em;height:4.6em}
+.wildTripTarget small,.wildTripList small{display:block;font-size:.88em;color:#665037}
+.wildTripList{display:grid;gap:.34em;margin-top:.35em}
+.wildTripList button{background:#fffaf0;border:2px solid #cfb791;border-radius:12px;font-weight:700;line-height:1.28;padding:.25em .45em;min-height:44px;color:#493324}
+.wildTripList button[aria-pressed=true]{background:#ffecaa;border-color:#99612a}
+.wildTripList button svg{width:2.45em;height:2.45em}
+.wildTripList b{margin-left:auto;font-size:.9em;color:#14675c;white-space:nowrap}
+@media(max-height:520px) and (orientation:landscape){
+ .wminibox .wildRoadDoor{position:absolute;right:calc(clamp(84px,25vh,118px) + 1.8em);font-size:12px}
+ .wildRoadChart+.wildKey{flex-wrap:wrap}
+ .wildRoadChart+.wildKey span{font-size:11px}
+}
 .wildSeal{width:7em;margin:auto}
 .went.front .wlab{top:auto;bottom:calc(var(--ts) * var(--s) * .98);background:#174f55;color:#fff7d8;border:2px solid #ffd57c;border-radius:8px;padding:.12em .4em;white-space:nowrap;text-shadow:none}
 .went.front .sp{filter:drop-shadow(0 3px 1px #20302266)}
@@ -5009,7 +5030,39 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .nightView{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab}
 .nightView::-webkit-scrollbar{display:none}
 .nightBoard{position:relative;isolation:isolate}
-.nightLand{display:block;width:100%;height:100%;pointer-events:none}
+.nightBoard{overflow:hidden;cursor:crosshair}
+.nightGround,.nightAtlas,.nightAtlas canvas,.nightTrail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nightAtlas,.overview .nightGround,.overview .nightSite,.overview .nightNPC{display:none}
+.overview .nightAtlas{display:block}
+.nightTools{left:max(.6em,env(safe-area-inset-left));pointer-events:none;z-index:1}
+.nightTools button{pointer-events:auto}
+.nightTools .nightLocation{margin-right:auto;color:#ffe5a9}
+.nightPage.onRoad .nightTools button{visibility:hidden}
+.nightSite{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;background:none;gap:3px;padding:3px;font-size:13px;color:#fff0c6;white-space:nowrap}
+.nightSite b{border-radius:50%;font:700 18px/30px serif;box-sizing:content-box;width:30px;height:30px;background:#723722;border:2px solid #ffd97f;box-shadow:0 0 14px #ffe074}
+.nightSite.guard b{background:#7e272c;box-shadow:0 0 13px #f75770}
+.nightSite.help b{background:#156360;box-shadow:0 0 12px #4ab8c6}
+.nightSite.safe b{background:#244656;box-shadow:none}
+.nightSite span{background:#192439ed;border:1px solid #efc483;border-radius:7px;padding:4px 8px;font-weight:700}
+.nightSite .nightNPC{transform:translate(18%,-91%)}
+.nightPage.overview .nightPlayer{width:26px;filter:drop-shadow(0 0 4px #ffe390)}
+.nightPage.overview .nightPin{font-size:clamp(10px,calc(20 * var(--ng)),14px);min-width:36px;min-height:34px}
+.nightPage.overview .nightPin span{padding:.14em .28em;transform:translateY(1.02em)}
+.nightPage.overview .nightLocation{color:#96ffee}
+.nightPage.overview .nightBoard{cursor:zoom-in}
+@media(max-height:470px) and (min-width:520px){
+ .nightPage.overview .nightPin span{padding:.1em .19em;font-size:10px}
+ .nightView{min-height:0}
+}
+
+.nightMini{position:absolute;z-index:1;right:12px;top:calc(7.6em + env(safe-area-inset-top));width:clamp(87px,16vmin,155px);aspect-ratio:1;background:#182838d9;padding:3px;border:1px solid #e1bb83;box-shadow:0 4px 15px #1620326b;border-radius:11px}
+.nightMini canvas{width:100%;display:block;border-radius:8px;opacity:.96}
+.overview .nightMini,.onRoad .nightMini{display:none}
+.onRoad .nightQuest{display:flex;gap:8px}
+.onRoad .nightQuest button:last-child{flex:none;width:auto;color:#a4fbff;padding:.6em;border:1px solid #658497;border-radius:8px}
+.onRoad .nightQuest b{padding:.4em .6em}
+@media(max-height:470px){.nightMini{display:none}}
+@media(max-width:460px){.nightMini{top:calc(7.4em + env(safe-area-inset-top))}}
 .nightPin,.nightPlayer{position:absolute;transform:translate(-50%,-50%);background:transparent;border:0}
 .nightPin{display:grid;place-items:center;min-width:44px;min-height:44px;white-space:nowrap;padding:0;font-size:clamp(12px,calc(15 * var(--ng)),18px)}
 .nightPin span{display:block;color:#fff0c1;background:#172033e8;border:1.5px solid #efba77;border-radius:8px;padding:.21em .55em;font-weight:700;box-shadow:0 3px 7px #131a3480;transform:translateY(1.23em)}
@@ -5035,6 +5088,8 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .nightDialog.panel>header h2,.nightLog.panel>header h2{font-family:serif;font-weight:800;font-size:1.33em}
 .nightScript{display:grid;align-items:center;grid-template-columns:28% 1fr;gap:1em;line-height:1.72}
 .nightScript b{font-size:1.19em;color:#914023}.nightScript p{font-size:1.08em;font-weight:500}.nightScript small{display:block;margin-top:.7em;color:#236052;font-size:.95em;font-weight:bold}
+.nightScroll summary{cursor:pointer;font-weight:bold;color:#613b2f;padding:.6em 0}
+.nightScroll svg{width:100%;border-radius:10px}
 .nightLog section{margin:.6em 0;border-top:1px solid #b99771;padding:.4em 0}
 .nightLog section button{text-align:left;background:#264459;color:#ffe3a5;border-radius:8px;padding:.55em;margin:.22em 0;font-weight:700}
 .nightLog section button+button{margin-left:.35em}
@@ -5108,6 +5163,10 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 .ashChart .ashList.ashZones,.ashChart .ashList.ashHunts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .ashChart .ashList.ashHunts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ashChart .ashList button{padding:.4em .2em;cursor:pointer}
+.ashChart .ashZones button{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.75vw,10px);white-space:normal}
+.ashChart .ashZones canvas{display:block;width:clamp(28px,7.6vw,54px);height:auto;pointer-events:none}
+.ashChart .ashZones span{line-height:1.45;text-align:left}
+@media(max-width:380px){.ashChart .ashZones button{flex-direction:column}.ashChart .ashZones span{text-align:center}}
 .ashChart .ashList button.lit{color:#91ffe3;border-color:#7bc6b3;background:#173035}
 .ashChart button small{display:block;opacity:.86;font-weight:normal}
 @media(max-width:480px){.ashChart .ashList button,.ashChart .ashLegend{font-size:12px}.ashChart .ashList button small{font-size:11px}.ashCompass{font-size:13px}}
@@ -5409,6 +5468,27 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
 }
 </style>
 <style>
+.panel.rtPortPanel{width:min(100%,650px)}
+.rtPortPanel>.body{padding:.46em .65em}
+.rtPortGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rtPortChoice{display:flex;align-items:center;text-align:left;justify-content:center;gap:.22em;border:2px solid #725443;border-radius:14px;background:linear-gradient(110deg,var(--port),#fff9e8 64%);font:15px var(--font-b);color:#432940;padding:.36em .12em;min-height:55px}
+.rtPortChoice[aria-pressed=true]{border-color:#075948;box-shadow:inset 0 0 0 2px #0da077}
+.rtPortChoice[disabled]{opacity:.65}
+.rtPortChoice svg{width:3em;height:3em;flex-shrink:0}
+.rtPortChoice b,.rtPortChoice small{display:block}
+.rtPortBanner{display:flex;align-items:center;gap:.65em;justify-content:center;background:#163f56;color:#fff4cb;border:2px solid #403647;border-radius:16px;padding:.45em}
+.rtPortBanner svg{width:4.6em;height:4.6em;flex-shrink:0}
+.rtPortBanner p{margin:.16em 0;color:#c0ffdf}
+.rtPortBanner small{font:14px var(--font-b)}
+.rtPortStatus{padding:.36em 0;text-align:center;color:#176759}
+.rtPortPanel p.note{margin:.4em 0 0;font-size:.8em}
+.rtTabs .rtVoyage{color:#fff8d8;background:#176759}
+@media(max-width:550px){
+  .rtPortGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .rtPortChoice{font-size:13px;min-height:46px}.rtPortPanel>.body{padding:.36em}
+  .rtPortBanner{font-size:14px}.rtPortBanner small{font-size:12px}
+  .rtTabs:has(.rtVoyage) button{font-size:14px;gap:2px;padding:1px}
+}
 .panel.rtOuterPanel{background:#fff3d6;width:min(100%,530px)}
 .rtOuterPanel>.body{padding:.5em .6em;display:grid;grid-template-columns:minmax(0,1fr);gap:.5em;align-items:center}
 .rtOuterMap{position:relative;border-radius:18px;border:3px solid #164960;background:radial-gradient(#3098a2,#15445f);aspect-ratio:1;margin:auto;width:min(100%,52vh);overflow:hidden}
@@ -5491,7 +5571,7 @@ button.fcc:hover,button.fcc:focus-visible{border-color:#1c724d}button.fcc:active
   }
   function download(){
     const script=document.createElement('script');
-    script.src='./game.js?v=6f8a75f63a31'+(attempts?'&retry=1':'');
+    script.src='./game.js?v=9f23560a6b37'+(attempts?'&retry=1':'');
     script.onload=()=>{
       clearTimeout(slow);
       if(script.dataset.ready!=='1'||!app.querySelector('.title .slots'))return failed();
